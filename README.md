@@ -4,7 +4,7 @@
 
 [🇬🇧 English](README.en.md) · [⬇️ Scarica per Windows](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-installa.exe) · [🐞 Segnala un problema](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/issues)
 
-[![Compilazione](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/actions/workflows/compila.yml/badge.svg)](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/actions/workflows/compila.yml) ![Licenza](https://img.shields.io/badge/licenza-Apache%202.0-blue) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6) ![Rust](https://img.shields.io/badge/Rust-%2B%20JavaScript-orange) ![Stato](https://img.shields.io/badge/stato-beta-yellow)
+![Licenza](https://img.shields.io/badge/licenza-Apache%202.0-blue) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6) ![Rust](https://img.shields.io/badge/Rust-%2B%20JavaScript-orange) ![Stato](https://img.shields.io/badge/stato-beta-yellow)
 
 ![Editor di Bulino con una scatola a incastro](docs/img/editor.png)
 
