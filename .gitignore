@@ -1,0 +1,6 @@
+/target
+/ui/node_modules
+/pacchetto
+/build/*.exe
+*.zip
+__pycache__/

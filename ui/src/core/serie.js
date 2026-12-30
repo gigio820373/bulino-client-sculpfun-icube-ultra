@@ -1,0 +1,10 @@
+// Lavori in serie da un elenco: lettura di CSV e sostituzione dei segnaposto.
+export function leggiCsv(t) {
+  t = String(t).replace(/^\uFEFF/, ''); const first = t.split(/\r?\n/, 1)[0], n = (c) => first.split(c).length, sep = [';', '\t', ','].reduce((a, b) => n(b) > n(a) ? b : a); const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const k = t[i]; if (q) { if (k === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += k; } else if (k === '"' && !c) q = true; else if (k === sep) { r.push(c); c = ''; } else if (k === '\n' || k === '\r') { if (k === '\r' && t[i + 1] === '\n') i++; r.push(c); rows.push(r); r = []; c = ''; } else c += k; }
+  if (c || r.length) { r.push(c); rows.push(r); } const R = rows.map(x => x.map(s => s.trim())).filter(x => x.some(Boolean)); if (R.length < 2) throw new Error('L’elenco deve avere una riga di titoli e almeno una riga di dati.'); const head = R[0].map((s, i) => s || `Colonna ${i + 1}`); return { colonne: head, righe: R.slice(1).map(x => Object.fromEntries(head.map((k, i) => [k, x[i] ?? '']))) };
+}
+const RE = /\{([^{}]+)\}/g;
+export const segnaposto = (s) => [...String(s).matchAll(RE)].map(m => m[1].trim());
+/** {n}, {n:3}, {tot}, {data}, {ora}, {anno} oppure {Nome della colonna}. I nomi sconosciuti restano com'erano e vengono segnalati. */
+export function sostituisci(s, { riga = {}, n = 1, tot = 1, ora = new Date() }, persi = new Set()) { const low = new Map(Object.keys(riga).map(k => [k.toLowerCase(), k])); return String(s).replace(RE, (m, k0) => { const k = k0.trim(), col = low.get(k.toLowerCase()); if (col !== undefined) return riga[col]; const z = /^n:(\d+)$/i.exec(k); if (z) return String(n).padStart(Math.min(12, +z[1]), '0'); switch (k.toLowerCase()) { case 'n': return String(n); case 'tot': return String(tot); case 'data': return ora.toLocaleDateString('it-IT'); case 'ora': return ora.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); case 'anno': return String(ora.getFullYear()); } persi.add(k); return m; }); }

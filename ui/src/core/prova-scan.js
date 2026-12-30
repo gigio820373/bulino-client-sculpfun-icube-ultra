@@ -1,0 +1,10 @@
+// Prova dell'allineamento tra andata e ritorno: ogni colonna applica una correzione diversa, quella con i trattini dritti è giusta.
+import { newProject, newLayer, newObject } from './project.js'; import { translate } from './geometry.js'; import { strokeText } from './calibration.js'; import { packMoves } from './gcode-import.js';
+export function provaScan({ speeds = [3000, 6000, 10000], max = 0.6, step = 0.05, power = 40, labelPower = 30, moduleW = 12, corsa = 8 } = {}) {
+  const n = Math.round(max / step) + 1, col = 8.2, h = 6, gap = 0.12, l = newLayer('linea', 0, { name: 'Prova', power }), t = newLayer('linea', 7, { name: 'Etichette', power: labelPower, speed: 3000 }), objects = []; if (!speeds.length || speeds.length > 6) throw new Error('Scegli da una a sei velocità.'); const X0 = 22, W = n * col; if (X0 + W + corsa > 150) throw new Error('La prova non entra nell’area: riduci le colonne.');
+  for (let i = 0; i < n; i++) { const s = strokeText(String(Math.round(i * step * 100)), 2.4); objects.push(newObject('path', t.id, { d: s.d, name: `Colonna ${(i * step).toFixed(2)}`, m: translate(X0 + i * col + col / 2 - s.w / 2, 12) })); }
+  speeds.forEach((f, j) => { const y0 = 18 + j * (h + 6), s = strokeText(String(f), 2.4), M = [], rows = Math.round(h / gap); objects.push(newObject('path', t.id, { d: s.d, name: String(f), m: translate(Math.max(1, X0 - corsa - 2 - s.w), y0 + 1.8) }));
+    for (let r = 0; r < rows; r++) { const y = r * gap, fwd = r < rows / 2, d = fwd ? 1 : -1; const xs = Array.from({ length: n }, (_, i) => { const c = corsa + i * col + col / 2 - d * i * step / 2; return [c - 0.6, c + 0.6]; }); const L = W + 2 * corsa, q = fwd ? xs : xs.slice().reverse().map(a => [a[1], a[0]]); M.push(fwd ? 0 : L, y, 0, 0); for (const [a, b] of q) M.push(a, y, 0, f, b, y, power / 100, f); M.push(fwd ? L : 0, y, 0, f); }
+    objects.push(newObject('gcode', l.id, { data: packMoves(new Float32Array(M)), w: W + 2 * corsa, h, name: `Prova a ${f} mm/min`, m: translate(X0 - corsa, y0) })); });
+  return newProject({ name: 'Prova andata e ritorno', moduleW, layers: [t, l], objects, notes: `scan:${speeds.join(',')}` });
+}

@@ -1,0 +1,10 @@
+// Avvia il vero programma Rust in modalità di prova e un browser Chromium (lo stesso motore di WebView2) che ne mostra l'interfaccia.
+import { chromium } from 'playwright-core'; import { mkdtempSync, writeFileSync, existsSync } from 'node:fs'; import { spawn } from 'node:child_process'; import path from 'node:path'; import os from 'node:os';
+export const dir = path.resolve(new URL('..', import.meta.url).pathname), BIN = process.env.BULINO || path.join(dir, '../target/debug/Bulino');
+export async function launch(env = {}, data = mkdtempSync(path.join(os.tmpdir(), 'bulino-')), { areaH = 150, args = [], file = [] } = {}) {
+  if (!existsSync(path.join(data, 'impostazioni.json'))) writeFileSync(path.join(data, 'impostazioni.json'), JSON.stringify({ areaH }));
+  const p = spawn(BIN, ['--servi', '0', ...file], { env: { ...process.env, BULINO_DATI: data, ...env }, stdio: ['ignore', 'pipe', 'inherit'] }), porta = await new Promise((r, j) => { p.stdout.on('data', d => { const m = /pronto (\d+)/.exec(String(d)); if (m) r(+m[1]); }); p.on('exit', () => j(new Error('programma chiuso'))); });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox', ...args] }), c = await b.newContext({ viewport: { width: 1360, height: 830 }, permissions: ['camera', 'clipboard-read', 'clipboard-write'] }), w = await c.newPage(), errs = []; w.on('pageerror', e => errs.push('pageerror: ' + e.message)); w.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+  await w.goto(`http://127.0.0.1:${porta}/`); await w.waitForSelector('.top'); const prova = async (x) => (await fetch(`http://127.0.0.1:${porta}/prova`, { method: 'POST', body: JSON.stringify(x) })).json();
+  return { app: { close: async () => { await b.close(); p.removeAllListeners('exit'); p.kill(); } }, w, errs, data, prova, file: (f) => prova({ apri: [f], salva: f }), risposta: (n) => w.evaluate((n) => { window.__conferma = async () => n; }, n), menu: (a) => w.evaluate((a) => window.__menu(a), a) };
+}

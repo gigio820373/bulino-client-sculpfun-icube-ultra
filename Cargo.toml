@@ -1,0 +1,39 @@
+[package]
+name = "bulino"
+version = "2.0.0"
+edition = "2021"
+description = "Bulino per iCube Ultra: prepara e invia incisioni e tagli (programma indipendente, non ufficiale)"
+license = "Apache-2.0"
+
+[lib]
+name = "bulino"
+path = "src/lib.rs"
+
+[[bin]]
+name = "Bulino"
+path = "src/main.rs"
+
+[features]
+# Solo per le prove: serve l'interfaccia a un browser locale. Non è nel programma consegnato.
+prova = []
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+include_dir = "0.7"
+serialport = { version = "4", default-features = false }
+trash = "5"
+wry = { version = "0.53", default-features = false, features = ["protocol", "os-webview"] }
+tao = "0.34"
+rfd = { version = "0.15", default-features = false, features = ["gtk3"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_System_Power", "Win32_Foundation", "Win32_Graphics_Imaging", "Win32_System_Com", "Win32_UI_WindowsAndMessaging", "Win32_System_Com_StructuredStorage", "Win32_Storage_FileSystem"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

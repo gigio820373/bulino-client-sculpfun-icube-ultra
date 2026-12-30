@@ -1,0 +1,6 @@
+// Registro dei lavori: taratura della stima dei tempi e ore di lavoro.
+export const voce = (j, x = {}) => ({ at: j.startedAt, name: j.name, kind: j.kind, state: j.state, seconds: Math.max(0, Math.round((j.endedAt - j.startedAt - (j.pausedMs || 0)) / 1000)), estimated: j.estimated ? Math.round(j.estimated) : null, reason: j.reason || null, ...x });
+/** Rapporto tipico tra durata vera e stimata sugli ultimi lavori reali completati; 1 finché i dati sono pochi. */
+export function fattore(reg) { const r = reg.filter(v => v.kind === 'reale' && v.state === 'finito' && v.estimated >= 20 && v.seconds >= 10 && !v.ov).slice(-20).map(v => v.seconds / v.estimated).filter(q => q > 0.3 && q < 5).sort((a, b) => a - b); return r.length < 3 ? 1 : r.length % 2 ? r[(r.length - 1) / 2] : (r[r.length / 2 - 1] + r[r.length / 2]) / 2; }
+export const ore = (reg, da = 0) => reg.filter(v => v.kind === 'reale' && v.at >= da).reduce((s, v) => s + v.seconds, 0) / 3600;
+export const csv = (reg) => ['data;lavoro;tipo;esito;secondi;stima;materiale;modulo_w', ...reg.map(v => [new Date(v.at).toISOString(), v.name, v.kind, v.state, v.seconds, v.estimated ?? '', v.material || '', v.moduleW ?? ''].map(q => { let s = String(q); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(';'))].join('\n') + '\n';

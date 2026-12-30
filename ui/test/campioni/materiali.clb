@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightBurnLibrary DisplayName="Prova"><Material name="Betulla da prova"><Entry Thickness="3.0000" Desc="Taglio pulito"><CutSetting type="Cut"><maxPower Value="90"/><speed Value="4"/><numPasses Value="2"/></CutSetting></Entry></Material></LightBurnLibrary>

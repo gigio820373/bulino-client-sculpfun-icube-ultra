@@ -1,0 +1,14 @@
+pub mod api;
+pub mod autoprova;
+pub mod caratteri;
+pub mod comandi;
+pub mod dati;
+pub mod foto;
+pub mod gcode;
+pub mod grbl;
+pub mod motore;
+#[cfg(feature = "prova")]
+pub mod prova;
+pub mod risorse;
+pub mod seriale;
+pub mod simulatore;
