@@ -1,0 +1,31 @@
+﻿BULINO 2.0 beta per SCULPFUN iCube Ultra
+
+Programma indipendente: non è prodotto né approvato da SCULPFUN.
+Guida completa e aggiornamenti: https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra
+
+Installazione
+
+1. Dalla cartella download del progetto scarica Bulino-installa.exe (oppure Bulino-Windows.zip, senza installazione).
+2. Serve Windows 10 o 11 a 64 bit. Non servono permessi di amministratore.
+3. Il programma non ha una firma digitale a pagamento, quindi Windows può mostrare “PC protetto da Windows”. Se l'hai scaricato da questa pagina, scegli “Ulteriori informazioni” e “Esegui comunque”.
+4. Se compare “Manca un componente di Windows”, installa Microsoft Edge WebView2 Runtime (in Windows 11 c'è già).
+
+I tuoi dati stanno in %APPDATA%\Bulino iCube Ultra.
+
+Primi passi
+
+1. Prova con Macchina › Avvia simulazione.
+2. Accendi la iCube Ultra con la chiave di sicurezza inserita e lo sportello chiuso. Chiudi LightBurn, LaserGRBL e Sculpfun Space.
+3. Macchina › Cerca la macchina › Collega. Il collegamento fa solo letture: il laser non si accende e nessuna impostazione cambia.
+4. Controllo completo › Crea il rapporto per vedere cosa dichiara il tuo firmware.
+5. Ritorno a zero, piccoli movimenti, perimetro a laser spento.
+6. Incidi una prova piccola su un ritaglio.
+
+Sicurezza
+
+- Resta sempre davanti alla macchina e tieni accesa l'aspirazione.
+- Mai PVC, vinile o materiali sconosciuti. Lo sportello non rende sicuro ogni materiale.
+- L'infrarosso non si vede. Gli occhiali per il blu (455 nm) non proteggono dai 1064 nm.
+- Lo stop nel programma non sostituisce l'arresto di emergenza fisico.
+- Bulino chiede conferma prima di ogni avvio, non riparte da solo dopo un errore e non disattiva le protezioni della macchina.
+

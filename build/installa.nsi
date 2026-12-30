@@ -33,7 +33,7 @@ Section "Bulino"
   IfErrors 0 +3
     MessageBox MB_ICONEXCLAMATION|MB_OK "Bulino è ancora aperto. Chiudilo e ripeti l’installazione." /SD IDOK
     Abort
-  File "..\pacchetto\Bulino\WebView2Loader.dll"
+  File /nonfatal "..\pacchetto\Bulino\WebView2Loader.dll"
   File "..\pacchetto\Bulino\LEGGIMI.txt"
   SetOutPath "$INSTDIR\Licenze"
   File "..\pacchetto\Bulino\Licenze\*.*"
