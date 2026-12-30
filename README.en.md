@@ -2,7 +2,7 @@
 
 **Design, prepare and engrave with your iCube Ultra from a single app: offline, no account, free and open source.**
 
-[🇮🇹 Italiano](README.md) · [⬇️ Download](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/releases) · [🐞 Report an issue](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/issues)
+[🇮🇹 Italiano](README.md) · [⬇️ Download for Windows](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-installa.exe) · [🐞 Report an issue](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/issues)
 
 ![Bulino editor with a finger-joint box](docs/img/editor.png)
 
@@ -34,7 +34,7 @@ Bulino is built for the **iCube Ultra with the 12 W blue diode and the 1.2 W inf
 
 ## Install
 
-Windows 10 or 11, 64-bit. Get `Bulino-installa.exe` (or the portable `Bulino-Windows.zip`) from [Releases](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/releases). The app is not code-signed, so Windows SmartScreen may warn you: choose “More info”, then “Run anyway” only if you downloaded it from this page. It needs Microsoft Edge WebView2 Runtime (included in Windows 11).
+Windows 10 or 11, 64-bit. Get [Bulino-installa.exe](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-installa.exe), or the portable [Bulino-Windows.zip](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-Windows.zip). The app is not code-signed, so Windows SmartScreen may warn you: choose “More info”, then “Run anyway” only if you downloaded it from this page. It needs Microsoft Edge WebView2 Runtime (included in Windows 11).
 
 ## Project status
 

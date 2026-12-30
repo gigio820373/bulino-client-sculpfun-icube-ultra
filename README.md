@@ -2,7 +2,7 @@
 
 **Disegna, prepara e incidi con la tua iCube Ultra da un solo programma: in italiano, senza internet, senza account, gratis e open source.**
 
-[🇬🇧 English](README.en.md) · [⬇️ Scarica](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/releases) · [🐞 Segnala un problema](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/issues)
+[🇬🇧 English](README.en.md) · [⬇️ Scarica per Windows](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-installa.exe) · [🐞 Segnala un problema](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/issues)
 
 ![Licenza](https://img.shields.io/badge/licenza-Apache%202.0-blue) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6) ![Rust](https://img.shields.io/badge/Rust-%2B%20JavaScript-orange) ![Stato](https://img.shields.io/badge/stato-beta-yellow)
 
@@ -22,7 +22,7 @@ Bulino è pensato per la **iCube Ultra con diodo blu da 12 W e infrarosso da 1,2
 
 ## Installazione
 
-1. Vai nella pagina [**Release**](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/releases) e scarica `Bulino-installa.exe` (oppure `Bulino-Windows.zip`, senza installazione).
+1. Scarica [**Bulino-installa.exe**](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-installa.exe), oppure [Bulino-Windows.zip](https://github.com/gigio820373/bulino-client-sculpfun-icube-ultra/raw/main/download/Bulino-Windows.zip) senza installazione.
 2. Serve Windows 10 o 11 a 64 bit. Non servono permessi di amministratore.
 3. Il programma non ha una firma digitale a pagamento, quindi Windows può mostrare “PC protetto da Windows”. Se l'hai scaricato da questa pagina, scegli “Ulteriori informazioni” e “Esegui comunque”.
 4. Se compare “Manca un componente di Windows”, installa Microsoft Edge WebView2 Runtime (in Windows 11 c'è già).
